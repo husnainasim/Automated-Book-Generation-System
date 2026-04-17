@@ -78,3 +78,7 @@ output/~$*
 # Logs
 *.log
 logs/
+
+*.md
+
+prepare_submission.py
