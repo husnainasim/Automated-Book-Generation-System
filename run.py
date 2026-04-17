@@ -33,10 +33,10 @@ logging.basicConfig(
 logger = logging.getLogger("run")
 
 # ── Project imports ──────────────────────────────────────────────────────────
-from stages.outline  import run_outline_stage
-from stages.chapters import run_chapters_stage
-from stages.compile  import run_compile_stage
-from utils           import supabase_client, notify
+from stages.outline    import run_outline_stage
+from stages.chapters   import run_chapters_stage
+from stages.compile_v2 import run_compile_stage_v2
+from utils             import supabase_client, notify
 
 
 # ── Full pipeline ─────────────────────────────────────────────────────────────
@@ -84,7 +84,7 @@ def run_pipeline(book_id: str | None = None, input_file: str | None = None) -> N
         logger.info("=" * 60)
         logger.info("STAGE 3 — Compile")
         logger.info("=" * 60)
-        file_url = run_compile_stage(processed_book_id)
+        file_url = run_compile_stage_v2(processed_book_id)
 
         if file_url:
             logger.info("✅ Pipeline complete! File available at: %s", file_url)
@@ -130,6 +130,7 @@ def main() -> None:
                         help="Run only a specific stage")
     parser.add_argument("--input",   help="Path to input Excel/CSV file")
     parser.add_argument("--list",    action="store_true", help="List all books in Supabase")
+    parser.add_argument("--force-compile", action="store_true", help="Force recompile even if already ready")
     args = parser.parse_args()
 
     if args.list:
@@ -144,7 +145,7 @@ def main() -> None:
         elif args.stage == "chapters":
             run_chapters_stage(args.book_id)
         elif args.stage == "compile":
-            run_compile_stage(args.book_id)
+            run_compile_stage_v2(args.book_id, force=args.force_compile)
         return
 
     # Default: full pipeline
