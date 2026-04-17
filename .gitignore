@@ -82,3 +82,5 @@ logs/
 *.md
 
 prepare_submission.py
+
+*.mp4
