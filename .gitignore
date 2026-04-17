@@ -1,0 +1,80 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+.venv
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Pytest & Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Supabase & Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.bak
+*~
+.*.swp
+.#*
+
+# OS-specific
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Input data (sensitive/large)
+# Keep sample.xlsx for reference, but ignore large input files
+input/*.xlsx
+!input/sample.xlsx
+input/*.csv
+!input/sample.csv
+
+# Keep output/ but exclude temp files
+output/*~
+output/~$*
+
+# Logs
+*.log
+logs/
